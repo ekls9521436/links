@@ -163,37 +163,12 @@
       color: var(--primary);
       flex-shrink: 0;
     }
-    /* 我的工具箱捷徑列 */
-    .my-tools {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed #b9d6c4;
-    }
-    .sub-action-btn {
-      display: block;
-      text-align: center;
-      padding: 10px 8px;
-      background: #ffffff;
-      color: var(--primary);
-      border: 1.5px solid #8fc174;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-    .sub-action-btn:hover {
-      background: #f4faf1;
-    }
     /* 主 CTA 按鈕 */
     .cta-btn {
       display: block;
       width: 100%;
       text-align: center;
-      margin-top: 14px;
+      margin-top: 18px;
       padding: 13px;
       background: var(--primary);
       color: #ffffff;
@@ -321,17 +296,17 @@
           </div>
           <span class="link-arrow">↗</span>
         </a>
-        <a class="link-card" href="https://dba.gov.taipei/" target="_blank" rel="noopener">
-          <div class="link-info">
-            <div class="link-name">臺北市建築管理工程處</div>
-            <div class="link-desc">查詢使用執照、違建查報紀錄與公寓大廈管理</div>
-          </div>
-          <span class="link-arrow">↗</span>
-        </a>
         <a class="link-card" href="https://www.historygis.udd.gov.taipei/" target="_blank" rel="noopener">
           <div class="link-info">
             <div class="link-name">臺北市都市發展局圖台 <span class="link-badge">查分區</span></div>
             <div class="link-desc">查詢住宅區／商業區使用分區與建蔽容積</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://dba.gov.taipei/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">臺北市建築管理工程處</div>
+            <div class="link-desc">查詢使用執照、違建查報紀錄與公寓大廈管理</div>
           </div>
           <span class="link-arrow">↗</span>
         </a>
@@ -349,6 +324,13 @@
     <div class="panel" id="p-safety" role="tabpanel">
       <p class="group-title">交易安全與周邊環境</p>
       <div class="link-list">
+        <a class="link-card" href="https://www.school.tp.edu.tw/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">臺北市學區查詢</div>
+            <div class="link-desc">輸入地址查詢國小與國中對應設籍學區</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
         <a class="link-card" href="https://pip.moi.gov.tw/" target="_blank" rel="noopener">
           <div class="link-info">
             <div class="link-name">內政部不動產資訊平台</div>
@@ -356,17 +338,24 @@
           </div>
           <span class="link-arrow">↗</span>
         </a>
+        <a class="link-card" href="https://tccmoapply.dba.tcg.gov.tw/tccmoapply/maliapp/asp/aspsqu01.do?node=031b24b354a5396aac3350905b657d7a" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">違建查詢</div>
+            <div class="link-desc">查詢台北市建築物違建查報與處理紀錄</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://ramdar.nusc.gov.tw/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">輻射屋查詢</div>
+            <div class="link-desc">核安會放射性污染建築物查詢系統</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
         <a class="link-card" href="https://www.soil.gsmma.gov.tw/" target="_blank" rel="noopener">
           <div class="link-info">
             <div class="link-name">土壤液化潛勢查詢系統</div>
             <div class="link-desc">輸入門牌查詢所在區域土壤液化風險等級</div>
-          </div>
-          <span class="link-arrow">↗</span>
-        </a>
-        <a class="link-card" href="https://www.school.tp.edu.tw/" target="_blank" rel="noopener">
-          <div class="link-info">
-            <div class="link-name">臺北市學區查詢</div>
-            <div class="link-desc">輸入地址查詢國小與國中對應設籍學區</div>
           </div>
           <span class="link-arrow">↗</span>
         </a>
@@ -406,12 +395,6 @@
           <span class="link-arrow">↗</span>
         </a>
       </div>
-    </div>
-
-    <!-- 串聯你自己的兩支免費工具 -->
-    <div class="my-tools">
-      <a class="sub-action-btn" href="https://ekls9521436.github.io/loan/">🧮 房貸月付試算</a>
-      <a class="sub-action-btn" href="https://ekls9521436.github.io/rent-tax/">💰 租金扣繳試算</a>
     </div>
 
     <a href="https://ekls9521436.github.io/" class="cta-btn">
