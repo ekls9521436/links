@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台北市房產常用網站｜林佳麒 C.C.LIN｜住商不動產</title>
+  <link rel="canonical" href="https://ekls9521436.github.io/links/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23006837'/><text x='50' y='65' font-family='sans-serif' font-size='44' font-weight='bold' fill='white' text-anchor='middle'>CC</text></svg>">
+  <meta name="description" content="台北市中山區房仲林佳麒 C.C.LIN（小C）整理的台北市買賣房產常用官方查詢入口，涵蓋臺北地政雲、實價登錄、地籍圖資、都市計畫分區、稅務試算與環境安全。">
+
+  <style>
+    :root {
+      --primary: #006837;
+      --accent-green: #73ae43;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #555555;
+      --border: #dce5df;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px 22px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      height: fit-content;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .header p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    /* 分頁膠囊切換（可滑動支援多分類） */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: #eaf1ec;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+    .tab {
+      flex: 1;
+      min-width: 72px;
+      text-align: center;
+      padding: 8px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 104, 55, 0.2);
+    }
+    /* 分頁內容區 */
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+    .group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 12px 0 8px 2px;
+      letter-spacing: 0.3px;
+    }
+    .group-title:first-child {
+      margin-top: 0;
+    }
+    .link-list {
+      display: grid;
+      gap: 8px;
+    }
+    .link-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: #fafcfb;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, background 0.2s, transform 0.12s;
+    }
+    .link-card:hover {
+      border-color: var(--primary);
+      background: #f0f7f3;
+      transform: translateY(-1px);
+    }
+    .link-info {
+      min-width: 0;
+      padding-right: 10px;
+    }
+    .link-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .link-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e3f0e8;
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .link-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .link-arrow {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    /* 我的工具箱捷徑列 */
+    .my-tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed #b9d6c4;
+    }
+    .sub-action-btn {
+      display: block;
+      text-align: center;
+      padding: 10px 8px;
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid #8fc174;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .sub-action-btn:hover {
+      background: #f4faf1;
+    }
+    /* 主 CTA 按鈕 */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 14px;
+      padding: 13px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15.5px;
+      line-height: 1.45;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 104, 55, 0.2);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cta-btn:hover {
+      background: #00522b;
+      transform: translateY(-1px);
+    }
+    .cta-sub {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://ekls9521436.github.io/#agent",
+        "name": "林佳麒 C.C.LIN",
+        "alternateName": ["CCLIN", "cclin", "C.C.LIN", "C.C. Lin", "小C", "Go找房"],
+        "jobTitle": "不動產經紀營業員",
+        "identifier": "(108)登字第352811號",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "住商不動產 建國民生加盟店 / 豐陞不動產仲介經紀有限公司"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "台北市中山區"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "TW",
+          "addressRegion": "台北市",
+          "addressLocality": "中山區",
+          "streetAddress": "建國北路二段107號"
+        },
+        "telephone": "+886-968-783-477",
+        "url": "https://ekls9521436.github.io/"
+      },
+      {
+        "@type": "WebPage",
+        "name": "台北市房產常用網站",
+        "url": "https://ekls9521436.github.io/links/",
+        "description": "整理台北市實價登錄、地政雲、都市計畫分區、稅務試算與環境安全等官方常用網站。",
+        "author": {
+          "@id": "https://ekls9521436.github.io/#agent"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>台北市房產常用網站</h1>
+      <p>出價、開價、簽約前，官方資料一鍵查詢</p>
+    </div>
+
+    <!-- 分頁標籤（無障礙 role="tablist"） -->
+    <div class="tabs" role="tablist" aria-label="常用網站分類">
+      <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="p-price" onclick="switchTab('price', this)">行情地政</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-tax" onclick="switchTab('tax', this)">稅務試算</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-zoning" onclick="switchTab('zoning', this)">分區都更</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-safety" onclick="switchTab('safety', this)">環境安全</button>
+    </div>
+
+    <!-- 1. 行情與地政 -->
+    <div class="panel active" id="p-price" role="tabpanel">
+      <p class="group-title">實價登錄與地籍圖資</p>
+      <div class="link-list">
+        <a class="link-card" href="https://cloud.land.gov.taipei/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">臺北地政雲 <span class="link-badge">北市首推</span></div>
+            <div class="link-desc">整合台北市實價登錄、地籍圖資與社區價格分析</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://lvr.land.moi.gov.tw/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">內政部實價登錄</div>
+            <div class="link-desc">全國買賣、租賃與預售屋交易行情查詢</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">國土測繪圖資服務雲</div>
+            <div class="link-desc">查詢地段地號、建物套繪與航照地形圖</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://land.gov.taipei/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">臺北市政府地政局</div>
+            <div class="link-desc">公告現值、公告地價與地政申辦資訊</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 2. 稅務試算 -->
+    <div class="panel" id="p-tax" role="tabpanel">
+      <p class="group-title">不動產稅費官方試算</p>
+      <div class="link-list">
+        <a class="link-card" href="https://www.etax.nat.gov.tw/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">財政部稅務入口網 <span class="link-badge">官方試算</span></div>
+            <div class="link-desc">線上試算土地增值稅、契稅、房地合一稅</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://tpctax.gov.taipei/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">臺北市稅捐稽徵處</div>
+            <div class="link-desc">房屋稅、地價稅查詢、線上申辦與節稅資訊</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://www.nhi.gov.tw/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">健保署二代健保補充保費</div>
+            <div class="link-desc">查詢租金收入與股利等補充保費扣繳規定</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. 分區與都更 -->
+    <div class="panel" id="p-zoning" role="tabpanel">
+      <p class="group-title">土地使用分區與都市更新</p>
+      <div class="link-list">
+        <a class="link-card" href="https://www.historygis.udd.gov.taipei/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">臺北市都市發展局圖台 <span class="link-badge">查分區</span></div>
+            <div class="link-desc">查詢住宅區／商業區使用分區與建蔽容積</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://uro.gov.taipei/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">臺北市都市更新處</div>
+            <div class="link-desc">查公辦與民辦都更案進度、危老重建資訊</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://dba.gov.taipei/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">臺北市建築管理工程處</div>
+            <div class="link-desc">查詢使用執照、違建查報紀錄與公寓大廈管理</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4. 環境與安全 -->
+    <div class="panel" id="p-safety" role="tabpanel">
+      <p class="group-title">交易安全與周邊環境</p>
+      <div class="link-list">
+        <a class="link-card" href="https://pip.moi.gov.tw/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">內政部不動產資訊平台</div>
+            <div class="link-desc">房價指標、租屋補貼政策與住宅統計</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://www.soil.gsmma.gov.tw/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">土壤液化潛勢查詢系統</div>
+            <div class="link-desc">輸入門牌查詢所在區域土壤液化風險等級</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://www.school.tp.edu.tw/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">臺北市學區查詢</div>
+            <div class="link-desc">輸入地址查詢國小與國中對應設籍學區</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://res.land.moi.gov.tw/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <div class="link-name">不動產經紀業資訊查詢</div>
+            <div class="link-desc">驗證合法經紀業、經紀人與營業員證照</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 串聯你自己的兩支免費工具 -->
+    <div class="my-tools">
+      <a class="sub-action-btn" href="https://ekls9521436.github.io/loan/">🧮 房貸月付試算</a>
+      <a class="sub-action-btn" href="https://ekls9521436.github.io/rent-tax/">💰 租金扣繳試算</a>
+    </div>
+
+    <a href="https://ekls9521436.github.io/" class="cta-btn">
+      林佳麒 C.C.LIN（小C）｜住商不動產
+      <span class="cta-sub">想評估中山區社區行情或稅費？點此聯繫諮詢 →</span>
+    </a>
+
+    <div class="footer">
+      ※ 以上均連結至政府官方網站，實際資料與規定以各機關公告為準<br>
+      林佳麒 C.C.LIN｜(108)登字第352811號｜住商不動產 建國民生加盟店
+    </div>
+  </div>
+
+  <script>
+    function switchTab(id, btn) {
+      var tabs = document.querySelectorAll('.tab');
+      var panels = document.querySelectorAll('.panel');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove('active');
+        tabs[i].setAttribute('aria-selected', 'false');
+      }
+      for (var j = 0; j < panels.length; j++) {
+        panels[j].classList.remove('active');
+      }
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById('p-' + id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
